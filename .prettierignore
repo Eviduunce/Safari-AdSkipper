@@ -1,13 +1,4 @@
-auto-imports.d.ts
-.eslintrc-auto-import.json
-typed-router.d.ts
-components.d.ts
-pnpm-lock.yaml
-yarn.lock
 node_modules/
-src/locales/
+dist/
+package-lock.json
 *.md
-*.json
-*.js
-# The website has its own Prettier config
-website/

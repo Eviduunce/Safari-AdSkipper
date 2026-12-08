@@ -1,0 +1,64 @@
+{
+	"manifest_version": 3,
+	"name": "AdSkipper",
+	"description": "Skips ads, intros, recaps and credits on Netflix, Prime Video, Disney+, HBO Max, Paramount+ and Crunchyroll.",
+	"version": "set from package.json by the build",
+	"icons": {
+		"16": "icons/icon-16.png",
+		"32": "icons/icon-32.png",
+		"48": "icons/icon-48.png",
+		"64": "icons/icon-64.png",
+		"96": "icons/icon-96.png",
+		"128": "icons/icon-128.png",
+		"256": "icons/icon-256.png",
+		"512": "icons/icon-512.png"
+	},
+	"action": {
+		"default_popup": "popup.html",
+		"default_icon": {
+			"16": "icons/icon-16.png",
+			"32": "icons/icon-32.png",
+			"48": "icons/icon-48.png",
+			"64": "icons/icon-64.png"
+		}
+	},
+	"permissions": ["storage"],
+	"content_scripts": [
+		{
+			"js": ["netflix.js"],
+			"matches": ["*://*.netflix.com/*", "*://*.netflix.ca/*", "*://*.netflix.com.au/*"]
+		},
+		{
+			"js": ["amazon.js"],
+			"matches": [
+				"*://*.primevideo.com/*",
+				"*://*.amazon.com/*",
+				"*://*.amazon.co.jp/*",
+				"*://*.amazon.de/*",
+				"*://*.amazon.co.uk/*"
+			]
+		},
+		{
+			"js": ["disney.js"],
+			"matches": [
+				"*://*.disneyplus.com/*",
+				"*://*.hotstar.com/*",
+				"*://*.starplus.com/*",
+				"*://*.jiostar.com/*",
+				"*://*.jiocinema.com/*"
+			]
+		},
+		{
+			"js": ["max.js"],
+			"matches": ["*://*.max.com/*", "*://*.hbomax.com/*"]
+		},
+		{
+			"js": ["paramount.js"],
+			"matches": ["*://*.paramountplus.com/*"]
+		},
+		{
+			"js": ["crunchyroll.js"],
+			"matches": ["*://*.crunchyroll.com/*"]
+		}
+	]
+}

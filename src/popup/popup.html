@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="color-scheme"
+			content="light dark"
+		/>
+		<title>AdSkipper</title>
+		<link
+			rel="stylesheet"
+			href="popup.css"
+		/>
+		<script
+			src="popup.js"
+			defer
+		></script>
+	</head>
+	<body>
+		<header>
+			<img
+				src="icons/icon-64.png"
+				width="32"
+				height="32"
+				alt=""
+			/>
+			<div class="title">
+				<h1>AdSkipper</h1>
+				<p id="status"></p>
+			</div>
+			<label class="switch large">
+				<input
+					type="checkbox"
+					id="enabled"
+					aria-label="AdSkipper on"
+				/>
+				<span></span>
+			</label>
+		</header>
+		<main>
+			<section>
+				<h2>Skip</h2>
+				<div
+					id="features"
+					class="card"
+				></div>
+			</section>
+			<section>
+				<h2>Services</h2>
+				<div
+					id="services"
+					class="services"
+				></div>
+			</section>
+		</main>
+		<footer>
+			<span id="version"></span>
+			·
+			<a
+				href="https://github.com/Eviduunce/Safari-AdSkipper"
+				target="_blank"
+			>
+				GitHub
+			</a>
+		</footer>
+	</body>
+</html>

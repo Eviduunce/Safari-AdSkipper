@@ -1,125 +1,30 @@
 {
-	"displayName": "Streaming enhanced Netflix Disney Prime Video",
-	"description": "Skip ads, intros, credits and add adjust speed, etc. on Netflix, Prime video, Disney+, Crunchyroll and HBO max.",
-	"name": "streaming-enhanced",
-	"version": "1.1.113",
-	"scripts": {
-		"web-ext": "web-ext run",
-		"firefox": "cross-env MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 web-ext run --keep-profile-changes --firefox-profile=test --arg='--marionette' --arg='--remote-debugging-port'",
-		"firefox-mcp": "firefox-devtools-mcp --connect-existing --marionette-port 2828 --tool-preset developer",
-		"chrome": "web-ext run --source-dir dist/chrome/ -t chromium",
-		"start-android": "adb devices && web-ext run -t firefox-android --firefox-apk org.mozilla.firefox --adb-device 38091FDJH002WH",
-		"build": "npm run build:chrome && npm run build:firefox && tsx scripts/zip.ts",
-		"build:chrome": "cross-env SOURCE_DATE_EPOCH=1234567890 NODE_ENV=production vite build -c vite.chrome.config.ts",
-		"build:firefox": "cross-env SOURCE_DATE_EPOCH=1234567890 NODE_ENV=production vite build -c vite.firefox.config.ts",
-		"dev": "concurrently \"npm run dev:chrome\" \"npm run dev:firefox\"",
-		"dev:chrome": "cross-env NODE_ENV=development vite build --mode development --watch  -c vite.chrome.config.ts",
-		"dev:firefox": "cross-env NODE_ENV=development vite build --mode development --watch -c vite.firefox.config.ts",
-		"format": "prettier --write .",
-		"lint": "eslint . --fix --cache",
-		"lint:manifest": "web-ext lint",
-		"test": "vitest",
-		"test:ui": "vitest --ui",
-		"test:coverage": "vitest run --coverage",
-		"typecheck": "vue-tsc --noEmit",
-		"transGoogle": "jsontt .translation/deepl.EN.json -m google2 -n google2 -fb yes -cl 3 -f en -t de fr es pt it ja pl sv zh-CN zh-TW ko tr",
-		"deepl": "jsontt .translation/deepl.EN.json -m deepl -n deepl -fb yes -cl 3 -f EN -t DE ES FR IT JA KO PL PT SV TR ZH",
-		"transDeepL": "tsx scripts/deepl.ts",
-		"hours": "git hours -since 2018-02-01 -before today -author marvinkrebber@yahoo.de > authorHours.json && tsx scripts/hourstxtToJSON.ts",
-		"copyDocsFtoC": "tsx scripts/copyDocsFtoC.ts",
-		"screenshots": "tsx scripts/storeScreenshots.ts",
-		"tstv": "cd android-app/content-script && tsc amazon.ts --outDir ../app/src/main/assets && tsc disney.ts --outDir ../app/src/main/assets && tsc shared-functions.ts --outDir ../app/src/main/assets",
-		"connectTv": "adb connect 192.168.178.29"
-	},
-	"dependencies": {
-		"@ckpack/vue-color": "^1.6.0",
-		"@tailwindcss/vite": "^4.3.5",
-		"marked": "^18.4.0",
-		"pinia": "^4.1.0",
-		"vue": "^3.5.47",
-		"vue-i18n": "^11.4.25",
-		"vue-router": "^5.6.1",
-		"webextension-polyfill": "^0.12.0"
-	},
-	"devDependencies": {
-		"@crxjs/vite-plugin": "^3.0.0",
-		"@eslint/compat": "^2.1.1",
-		"@eslint/js": "^10.0.1",
-		"@iconify-json/mdi": "^1.2.3",
-		"@iconify-json/ph": "^1.2.2",
-		"@intlify/unplugin-vue-i18n": "^11.2.9",
-		"@mozilla/firefox-devtools-mcp": "^0.11.2",
-		"@parvineyvazov/json-translator": "^4.1.0",
-		"@types/eslint": "^9.6.1",
-		"@types/node": "^26.6.11",
-		"@types/webextension-polyfill": "^0.12.6",
-		"@vitejs/plugin-vue": "^6.1.1",
-		"@vitest/coverage-v8": "5.1.2",
-		"@vitest/ui": "^5.1.2",
-		"@vue/compiler-sfc": "^3.5.47",
-		"@vueuse/core": "^15.1.0",
-		"archiver": "^8.0.0",
-		"chalk": "^6.0.1",
-		"chrome-types": "^0.1.468",
-		"concurrently": "^10.1.0",
-		"cross-env": "^10.1.0",
-		"daisyui": "^5.8.3",
-		"dotenv": "^18.0.10",
-		"eslint": "^10.16.0",
-		"eslint-plugin-vue": "^10.13.0",
-		"globals": "^17.15.0",
-		"jsdom": "^31.0.1",
-		"playwright-core": "^1.65.2",
-		"prettier": "^3.10.2",
-		"tailwindcss": "^4.3.5",
-		"terser": "^5.51.4",
-		"tsx": "^4.23.15",
-		"typescript": "~6.0.3",
-		"typescript-eslint": "^8.74.0",
-		"unplugin-auto-import": "^21.1.0",
-		"unplugin-icons": "^24.0.0",
-		"unplugin-vue-components": "^32.1.0",
-		"vite": "^8.4.1",
-		"vite-plugin-html": "^3.2.2",
-		"vite-plugin-vue-devtools": "^8.2.1",
-		"vite-plugin-zip-pack": "^1.2.4",
-		"vitest": "^5.1.2",
-		"vue-tsc": "^3.4.0",
-		"web-ext": "^10.9.0",
-		"webext-bridge": "^6.0.1"
-	},
+	"name": "safari-adskipper",
+	"displayName": "AdSkipper",
+	"description": "Safari extension that skips ads, intros, recaps and credits on Netflix, Prime Video, Disney+, HBO Max, Paramount+ and Crunchyroll.",
+	"version": "1.0.0",
 	"private": true,
+	"type": "module",
+	"license": "GPL-3.0-only",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip.git"
+		"url": "https://github.com/Eviduunce/Safari-AdSkipper.git"
 	},
-	"type": "module",
-	"optionalDependencies": {
-		"win-node-env": "^0.6.1"
+	"scripts": {
+		"build": "tsx scripts/build.ts",
+		"app": "npm run build && xcodebuild -quiet -project safari-app/AdSkipper/AdSkipper.xcodeproj -scheme AdSkipper -configuration Release -allowProvisioningUpdates build",
+		"icons": "sh scripts/icons.sh",
+		"test": "vitest run",
+		"typecheck": "tsc",
+		"format": "prettier --write ."
 	},
-	"author": "Marvin Krebber",
-	"license": "weaklyProtective",
-	"bugs": {
-		"url": "https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues"
-	},
-	"homepage": "https://streaming.krebber.dev",
-	"webExt": {
-		"sourceDir": "dist/firefox"
-	},
-	"overrides": {
-		"ws": "^8.23.1",
-		"tmp": "^0.2.7",
-		"@modelcontextprotocol/sdk": "^1.32.2",
-		"@hono/node-server": "^2.1.3",
-		"readdir-glob": "^4.0.0",
-		"@iamtraction/google-translate": "^3.0.0",
-		"multimatch": {
-			"minimatch": "^11.0.10"
-		}
-	},
-	"allowScripts": {
-		"esbuild@0.25.12": true,
-		"esbuild@0.28.1": true,
-		"geckodriver@6.0.2": true
+	"devDependencies": {
+		"@types/node": "^26.6.11",
+		"@types/webextension-polyfill": "^0.12.6",
+		"esbuild": "^0.28.1",
+		"prettier": "^3.10.2",
+		"tsx": "^4.23.15",
+		"typescript": "~6.0.3",
+		"vitest": "^5.1.2"
 	}
 }
