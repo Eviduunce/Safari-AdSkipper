@@ -35,7 +35,18 @@ A Safari extension for macOS that skips ads, intros, recaps and credits on the b
 
 ## Install
 
-AdSkipper is not on the App Store, so you build it yourself. You need:
+### Download
+
+1. Download **AdSkipper-*version*.zip** from the [latest release](https://github.com/Eviduunce/Safari-AdSkipper/releases/latest) and unzip it.
+2. Move **AdSkipper** to your Applications folder and open it once.
+3. In Safari, open **Settings → Extensions** and turn on **AdSkipper**.
+4. Allow it on the streaming sites (**Always Allow on These Websites**).
+
+AdSkipper needs macOS 13 or later and runs on Apple silicon and Intel Macs. The app is signed with a Developer ID and notarized by Apple.
+
+### Build from source
+
+AdSkipper is not on the App Store. To build it yourself, you need:
 
 - macOS 13 or later with a recent Safari
 - Xcode 14 or later
