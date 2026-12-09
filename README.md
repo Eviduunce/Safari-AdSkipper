@@ -38,7 +38,7 @@ A Safari extension for macOS that skips ads, intros, recaps and credits on the b
 AdSkipper is not on the App Store, so you build it yourself. You need:
 
 - macOS 13 or later with a recent Safari
-- Xcode 27 or later (the project uses Xcode 27's project format)
+- Xcode 14 or later
 - Node.js 22 or later
 
 ```sh
@@ -62,19 +62,25 @@ Without a signing team, you can choose **Sign to Run Locally** instead. Safari t
 
 | Command | What it does |
 | --- | --- |
-| `npm run build` | Builds the extension into `dist/` and updates the Xcode project's file list |
+| `npm run build` | Builds the extension into `dist/`, which the Xcode project bundles into the app |
 | `npm run app` | Builds the extension and the app (Release) with `xcodebuild` |
 | `npm test` | Runs the unit tests |
 | `npm run typecheck` | Checks the TypeScript |
 | `npm run icons` | Renders the PNG icons from `assets/*.svg` (needs `rsvg-convert`) |
 
-After changing anything in `src/`, run `npm run build` and then build the app in Xcode again; Safari picks up the new version.
+After changing anything in `src/`, run `npm run build` and then build the app in Xcode again; Safari picks up the new version. If the build adds a new file to `dist/`, add it to the *AdSkipper Extension* target in Xcode as well; `npm run build` tells you when one is missing.
 
 - `src/content-script/` has one script per service. Each one watches the page and clicks the service's own skip buttons, or moves the video past an ad.
 - `src/popup/` is the toolbar popup. `src/shared/settings.ts` defines the settings it stores, which the content scripts read and follow without a page reload.
 - `safari-app/` is the macOS app that carries the extension; Safari only installs extensions that come inside an app.
 
 Streaming sites change their pages often. When something stops being skipped, the selector for that button in the service's content script usually needs updating. Look at the browser console on the page (**Develop → Show Web Inspector**): AdSkipper logs each skip there.
+
+## Support
+
+AdSkipper is free and open source. If it saves you time, you can buy me a coffee:
+
+<a href="https://buymeacoffee.com/theappstudio"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="44"></a>
 
 ## Credits and license
 

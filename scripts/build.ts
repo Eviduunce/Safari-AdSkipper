@@ -1,5 +1,5 @@
-// Builds the Safari web extension into dist/ and updates the file list of the
-// Xcode project, which bundles dist/ into the app.
+// Builds the Safari web extension into dist/, which the Xcode project in
+// safari-app/ bundles into the app.
 //
 // Every script is bundled into one classic script (no ES modules): Safari's
 // support for modules in content scripts is unreliable.
@@ -40,25 +40,16 @@ fs.copyFileSync(path.join(src, "popup/popup.css"), path.join(dist, "popup.css"))
 fs.cpSync(path.join(src, "icons"), path.join(dist, "icons"), { recursive: true })
 console.log(`Extension ${manifest.version} built in dist/`)
 
-// The Xcode project lists each top-level entry of dist/ (folders such as icons
-// are copied whole). Rewrite that list to match the build.
-const projectFile = path.join(root, "safari-app/AdSkipper/AdSkipper.xcodeproj/project.xcproj")
-const prefix = "../../../dist/"
-const lines = fs.readFileSync(projectFile, "utf-8").split("\n")
-const kept = lines.filter((line) => !line.includes(`"path": "${prefix}`))
-const group = kept.findIndex((line) => line.includes(`"path": "<PROJECT>/AdSkipper Extension"`))
-const children = kept.findIndex((line, i) => i > group && line.includes(`"children": [`))
-if (group === -1 || children === -1) throw new Error("Extension resources group not found in project.xcproj")
-
-const indent = kept[children].match(/^\s*/)![0] + "  "
-const entries = fs
+// The Xcode project lists each top-level entry of dist/ (the icons folder is
+// copied whole). A new entry must be added there too, or the app leaves it out.
+const project = fs.readFileSync(path.join(root, "safari-app/AdSkipper/AdSkipper.xcodeproj/project.pbxproj"), "utf-8")
+const missing = fs
 	.readdirSync(dist)
-	.filter((name) => !name.startsWith("."))
-	.sort()
-	.map((name) => `${indent}{ "path": "${prefix}${name}", "target-membership": [ "AdSkipper Extension/resources" ] },`)
-kept.splice(children + 1, 0, ...entries)
-const updated = kept.join("\n")
-if (updated !== lines.join("\n")) {
-	fs.writeFileSync(projectFile, updated)
-	console.log("Xcode project file list updated")
+	.filter(
+		(name) => !name.startsWith(".") && !project.includes(`path = ${/^[\w./]+$/.test(name) ? name : `"${name}"`};`),
+	)
+if (missing.length > 0) {
+	throw new Error(
+		`Add these files from dist/ to the "AdSkipper Extension" target's resources in Xcode: ${missing.join(", ")}`,
+	)
 }
